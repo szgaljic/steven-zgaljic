@@ -13,8 +13,8 @@ marketing:
   seo:
     site_type: Person
     local_business_type: 'AI Consulting'
-    org_name: 'Steven Zgaljic AI Services'
-    description: 'AI implementation services for startups and solopreneurs. Chatbots, automation, and integrations — delivered in days, not months.'
+    org_name: 'Steven Zgaljic'
+    description: 'CTO & AI advisor helping businesses implement AI that works — from strategy to production.'
     twitter: ''
   analytics:
     google_analytics: 'G-HLY55LL0Y8'

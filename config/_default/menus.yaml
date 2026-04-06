@@ -3,15 +3,18 @@
 #   The `weight` parameter defines the order that the links will appear in.
 
 main:
-  - name: Services
-    url: /#services
+  - name: About
+    url: /#about
     weight: 10
-  - name: Pricing
-    url: /#pricing
+  - name: E-Commerce AI
+    url: /ecommerce/
     weight: 20
-  - name: Results
-    url: /#results
+  - name: Custom AI
+    url: /custom-ai/
     weight: 30
+  - name: AI Strategy
+    url: /strategy/
+    weight: 40
   - name: Contact
     url: /#contact
-    weight: 40
+    weight: 50

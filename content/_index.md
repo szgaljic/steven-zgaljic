@@ -15,42 +15,40 @@ sections:
 
   - block: hero
     content:
-      title: Untangling Complexity.
-      text: Delivering Pragmatic Technical Leadership.
+      title: CTO & AI Advisor
+      text: I help businesses cut costs and move faster with AI — from strategy to production-ready automation.
       primary_action:
-        text: Learn How
-        url: /#about
+        text: Book a Free Call
+        url: /#contact
         icon: rocket-launch
-      # secondary_action:
-      #   text: Read the docs
-      #   url: https://docs.hugoblox.com
+      secondary_action:
+        text: See What I Do
+        url: /#services
       announcement:
-        text: "Let's work together."
+        text: "Now booking projects."
         link:
-          text: "Reach out"
+          text: "See availability →"
           url: "/#contact"
     design:
       spacing:
         padding: [0, 0, 0, 0]
         margin: [0, 0, 0, 0]
-      # For full-screen, add `min-h-screen` below
       css_class: "dark"
       background:
         color: "navy"
         image:
-          # Add your image background to `assets/media/`.
           filename: hero.png
           filters:
             brightness: 0.5
 
   #
-  # Aligning technology
+  # Tagline
   #
-    
+
   - block: markdown
-    id: aligning-tech
+    id: tagline
     content:
-      title: 'Aligning technology strategy and execution in complex enterprise environments.'
+      title: 'Hands-on AI expertise from a seasoned technology leader. No fluff. No theory. Just results.'
     design:
       css_style: "text-align: center; font-size: 24px; font-weight: bold; padding: 50px 0;"
 
@@ -64,7 +62,9 @@ sections:
       items:
         - title: Hi, I'm Steven.
           text: |
-            Steven Zgaljic helps large enterprises and mid-sized companies transform technology frustrations into clear, actionable strategies. With his deep expertise in technology planning, system architecture, and leadership, he delivers pragmatic solutions that align technology with business goals, enabling organizations to achieve their core objectives.
+            I build AI systems that actually ship — not slide decks about what's possible. From customer support bots to full workflow automation, I turn AI from a buzzword into a working part of your business.
+
+            As CTO at Jahnel Group, I've spent years leading technology strategy and software development at scale. Now I bring that same hands-on expertise to businesses ready to move fast with AI.
           image: pic.jpg
     design:
       columns: 2
@@ -74,78 +74,50 @@ sections:
   # Services
   #
 
-  - block: cta-image-paragraph
+  - block: markdown
     id: services
     content:
-      items:
-        - title: Technology Planning & Strategic Alignment
-          text: Design detailed technology roadmaps that align with business goals, streamline complex architectures, and enhance system performance. Provides actionable, phased strategies that guide teams through scalable growth while ensuring alignment across technical and business priorities.
-          feature_icon: check
-          features:
-            - "Align IT with Business Objectives"
-            - "Roadmap for Innovation"
-            - "Optimize IT Investments"
-          # Upload image to `assets/media/` and reference the filename here
-          image: plan.png
-        - title: Team Resourcing and Operational Improvements
-          text: Optimize team structure, resource alignment, and cross-functional communication to drive business objectives. Facilitate technical discussions, bridge gaps between tech and business, and provide clear guidance on hiring, restructuring, and aligning teams for maximum impact.
-          feature_icon: check
-          features:
-            - "Enhance Team Dynamics"
-            - "Streamline Communication Processes"
-            - "Skill Alignment and Development"
-          # Upload image to `assets/media/` and reference the filename here
-          image: team.png
-        - title: Architecture Design & Optimization
-          text: Create scalable, secure architectures tailored to organizational needs, including cloud and on-premise, monolith and microservice, and enterprise integration patterns.
-          feature_icon: check
-          features:
-            - "Build Scalable Systems"
-            - "Enhance System Security and Reliability"
-            - "Tailored Technology Solutions"
-          # Upload image to `assets/media/` and reference the filename here
-          image: tech.png
-
-  #
-  # Jahnel Group
-  #
-
-  - block: hero
-    id: jahnel-group
-    content:
-      title: CTO at Jahnel Group
+      title: 'What I Do'
+      subtitle: 'Three focused areas where I deliver results.'
       text: |
-        As CTO of Jahnel Group, Steven Zgaljic spearheads innovative technology solutions that drive the company's strategic direction. His role involves overseeing the technology roadmap, leading the development of cutting-edge software solutions, and ensuring technological excellence across the company. His leadership is pivotal in maintaining Jahnel Group's status at the forefront of the industry.
-      primary_action:
-        text: Visit Jahnel Group
-        url: "https://www.jahnelgroup.com"
-        target: "_blank"
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+
+          <div style="border: 2px solid #e5e7eb; border-radius: 12px; padding: 2rem;">
+            <h3 style="font-size: 1.4rem; font-weight: bold; margin-bottom: 0.75rem;">AI for E-Commerce</h3>
+            <p style="margin-bottom: 1rem;">AI-powered support bots, product content at scale, and cart recovery for Shopify stores.</p>
+            <ul style="list-style: none; padding: 0; line-height: 2;">
+              <li>&#10003; Customer support automation</li>
+              <li>&#10003; Product content generation</li>
+              <li>&#10003; Abandoned cart recovery</li>
+            </ul>
+            <a href="/ecommerce/" style="display: inline-block; margin-top: 1.5rem; background-color: #4f46e5; color: white; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Learn More →</a>
+          </div>
+
+          <div style="border: 2px solid #e5e7eb; border-radius: 12px; padding: 2rem;">
+            <h3 style="font-size: 1.4rem; font-weight: bold; margin-bottom: 0.75rem;">Custom AI Development</h3>
+            <p style="margin-bottom: 1rem;">Purpose-built AI agents, workflow automation, and integrations tailored to your business.</p>
+            <ul style="list-style: none; padding: 0; line-height: 2;">
+              <li>&#10003; AI agents & chatbots</li>
+              <li>&#10003; Workflow automation</li>
+              <li>&#10003; API integrations</li>
+            </ul>
+            <a href="/custom-ai/" style="display: inline-block; margin-top: 1.5rem; background-color: #4f46e5; color: white; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Learn More →</a>
+          </div>
+
+          <div style="border: 2px solid #e5e7eb; border-radius: 12px; padding: 2rem;">
+            <h3 style="font-size: 1.4rem; font-weight: bold; margin-bottom: 0.75rem;">AI Strategy & Advisory</h3>
+            <p style="margin-bottom: 1rem;">Fractional CTO and AI consulting to set your technology direction and avoid costly mistakes.</p>
+            <ul style="list-style: none; padding: 0; line-height: 2;">
+              <li>&#10003; AI readiness audits</li>
+              <li>&#10003; Implementation roadmaps</li>
+              <li>&#10003; Architecture review</li>
+            </ul>
+            <a href="/strategy/" style="display: inline-block; margin-top: 1.5rem; background-color: #4f46e5; color: white; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Learn More →</a>
+          </div>
+
+        </div>
     design:
-      spacing:
-        padding: [0, 0, 0, 0]
-        margin: [0, 0, 0, 0]
-      # For full-screen, add `min-h-screen` below
-      css_class: "dark"
-      background:
-        color: "navy"
-        image:
-          # Add your image background to `assets/media/`.
-          filename: jahnel-group.jpg
-          filters:
-            brightness: 0.5        
-    # design:
-    #   background:
-    #     image:
-    #       filename: jahnel-group.jpg
-    #       size: cover
-    #       position: center
-    #   text_color: "white"
-    #   overlay:
-    #     color: "rgba(0, 0, 0, 0.5)"  # Adjust for text readability
-    #   css_class: "full-width hero-light-overlay"
-    #   spacing:
-    #     padding: [3rem, 1rem, 3rem, 1rem]  # Adjust based on your layout preferences
-       
+      css_style: "text-align: center; padding: 40px 20px;"
 
   #
   # Contact
@@ -154,9 +126,15 @@ sections:
   - block: markdown
     id: contact
     content:
-      title: How can I help you?
+      title: "Let's Talk"
       text: |
-        Let's discuss what's holding your business back. I'm here to help unlock your potential by bridging the gap between business and technology.
+        Ready to put AI to work in your business? Book a free 15-minute call or send me a message.
+
+        <div style="text-align: center; margin: 2rem 0;">
+          <a href="https://calendly.com/YOUR-LINK-HERE" target="_blank" style="display: inline-block; background-color: #4f46e5; color: white; padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 1.1rem;">Book a Free 15-Min Call</a>
+        </div>
+
+        <p style="text-align: center; margin-bottom: 2rem; color: #6b7280;">Or send me a message below:</p>
 
         <form id="contactForm" style="color: #333;">
           <label for="name" style="margin-top: 1rem; display: block;">Name</label>

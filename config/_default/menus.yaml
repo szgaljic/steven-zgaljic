@@ -6,12 +6,15 @@ main:
   - name: About
     url: /#about
     weight: 10
-  - name: LinkedIn
-    url: https://www.linkedin.com/in/steven-zgaljic-92340770/
-    weight: 20    
-  - name: Jahnel Group
-    url: /#jahnel-group
+  - name: E-Commerce AI
+    url: /ecommerce/
+    weight: 20
+  - name: Custom AI
+    url: /custom-ai/
     weight: 30
-  - name: Blog
-    url: https://insights.jahnelgroup.com/tag/cto
+  - name: AI Strategy
+    url: /strategy/
     weight: 40
+  - name: Contact
+    url: /#contact
+    weight: 50

@@ -3,7 +3,7 @@
 # Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
-title: Steven Zgaljic | CTO # Website name
+title: Steven Zgaljic | AI Implementation Services # Website name
 baseURL: 'https://stevenzgaljic.com' # Website URL
 
 ############################

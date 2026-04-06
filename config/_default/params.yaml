@@ -12,9 +12,9 @@ appearance:
 marketing:
   seo:
     site_type: Person
-    local_business_type: 'Software Consutling'
-    org_name: 'Jahnel Group'
-    description: 'Aligning technology strategy and execution in complex enterprise environments.'
+    local_business_type: 'AI Consulting'
+    org_name: 'Steven Zgaljic AI Services'
+    description: 'AI implementation services for startups and solopreneurs. Chatbots, automation, and integrations — delivered in days, not months.'
     twitter: ''
   analytics:
     google_analytics: 'G-HLY55LL0Y8'
@@ -39,7 +39,7 @@ header:
       filename: ""
     button:
       enable: true
-      text: "Contact"
+      text: "Book a Free Call"
       url: "/#contact"
     show_search: false
     show_theme_chooser: false

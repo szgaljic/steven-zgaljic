@@ -13,8 +13,8 @@ Use Node.js 22 or newer. No packages need installing.
 ## Updating the site
 
 - Edit the homepage, profile and advisory copy in `scripts/pages.mjs`. Navigation, contact and metadata are in `scripts/layout.mjs`.
-- Add an external article or interview to `content/publications.mjs`.
-- For a new board memo, add its HTML fragment at `content/<slug>.html`, put a 3:2 WebP illustration in `assets/images/` and prepend the details to `memos` in `content/publications.mjs`. The home feature, archive, RSS feed and sitemap update on build.
+- Add published articles with their original URLs and dates to `content/publications.mjs`. The archive and RSS feed use these records. Select the featured essay there and update its introduction in `scripts/pages.mjs`.
+- Update the video and company recognition links in `content/publications.mjs`. The AI pilot calculator lives separately under `/tools/ai-pilot/` and uses visitor inputs only.
 - Replace `assets/steven-zgaljic-board-bio.pdf` to update all bio links.
 
 ## Deployment

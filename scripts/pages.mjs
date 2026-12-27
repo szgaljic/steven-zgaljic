@@ -1,37 +1,20 @@
-import {readFileSync} from 'node:fs';
-import {writing, media, memos} from '../content/publications.mjs';
+import {writing, feature, media, recognition} from '../content/publications.mjs';
 import {icon, escape, bioLink, linkedIn, portrait} from './layout.mjs';
 
-export const memoPath = entry => '/writing/' + entry.slug + '/';
 const dateLabel = date => date.length === 4 ? date : new Date(date).toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
 });
 function item(entry) {
-  const category = entry.slug ? 'memos' : entry.type === 'Essay' ? 'essays' : 'media';
+  const category = entry.type === 'Essay' ? 'essays' : 'media';
   return `<li data-type="${category}">
-  <a href="${escape(entry.url || memoPath(entry))}" ${entry.url ? 'target="_blank" rel="noopener"' : ''}>
-    <span class="kind">${entry.type || 'Board memo'}</span>
+  <a href="${escape(entry.url)}" target="_blank" rel="noopener">
+    <span class="kind">${entry.type}</span>
     <span class="item-text">
       <span class="item-title">${escape(entry.title)}</span>
-      <span class="meta">${escape(entry.source || 'Steven Zgaljic')} <span>·</span> <time datetime="${entry.date}">${dateLabel(entry.date)}</time></span>
+      <span class="meta">${escape(entry.source)} <span>·</span> <time datetime="${entry.date}">${dateLabel(entry.date)}</time></span>
     </span>
-    ${icon(entry.url ? 'ne' : 'right')}
+    ${icon('ne')}
   </a></li>`;
-}
-
-function featured(memo) {
-  return `<section class="feature wrap" aria-labelledby="latest">
-    <div class="feature-copy">
-      <p class="eyebrow">Latest board memo</p>
-      <h2 id="latest"><a href="${memoPath(memo)}">${escape(memo.title)}</a></h2>
-      <p>${escape(memo.summary)}</p>
-      <div class="actions">
-        <a class="text-link" href="${memoPath(memo)}">Read the memo ${icon('right')}</a>
-        <span class="read-time">${memo.minutes} min read</span>
-      </div>
-    </div>
-    <img class="art" src="/assets/images/${memo.artwork}" width="1536" height="1024" alt="" loading="lazy">
-  </section>`;
 }
 
 export const home = {
@@ -51,17 +34,26 @@ export const home = {
     <img class="portrait art" src="${portrait}" width="1254" height="1254" fetchpriority="high" alt="An illustrated portrait of Steven Zgaljic against the New York skyline">
   </section>
 
-  <aside class="press wrap" aria-label="Press and appearances">
-    <span class="caption">Featured in</span>
-    <a class="aws" href="${media[1].url}" target="_blank" rel="noopener" aria-label="AWS Partner Network TV">
-      <span class="aws-type">aws<svg viewBox="0 0 64 14" aria-hidden="true"><path d="M2 2 Q26 16 56 4 Q29 23 2 2Z M50 2 Q58 -1 63 1 Q63 7 57 12 L59 4 Q57 3 50 2Z"/></svg></span>
-      <span>Partner<br>Network TV</span>
-    </a>
-    <a class="pod" href="${media[0].url}" target="_blank" rel="noopener">${icon('mic')}<span>The <strong>CTO</strong> Podcast</span></a>
-    <a class="times" href="${media[3].url}" target="_blank" rel="noopener">Times Union</a>
+  <aside class="recognition wrap" aria-labelledby="recognition-title">
+    <h2 class="caption" id="recognition-title">Jahnel Group <span>recognition</span></h2>
+    ${recognition.map(award => `<a href="${escape(award.url)}" target="_blank" rel="noopener">
+      <span class="award-name">${escape(award.title)} ${icon('ne')}</span>
+      <span class="award-detail">${escape(award.detail)}</span>
+    </a>`).join('')}
   </aside>
 
-  ${featured(memos[0])}
+  <section class="feature wrap" aria-labelledby="featured">
+    <div class="feature-copy">
+      <p class="eyebrow">Featured essay</p>
+      <h2 id="featured"><a href="${feature.url}" target="_blank" rel="noopener">${feature.headline}</a></h2>
+      <p>Your software can run perfectly today and still be losing value. How much should you budget to keep it useful, secure and easy to change?</p>
+      <div class="actions">
+        <a class="text-link" href="${feature.url}" target="_blank" rel="noopener">Read at Jahnel Group ${icon('ne')}</a>
+        <time class="read-time" datetime="${feature.date}">${dateLabel(feature.date)}</time>
+      </div>
+    </div>
+    <img class="art" src="/assets/images/hourglass.webp" width="1536" height="1024" alt="" loading="lazy">
+  </section>
 
   <section class="advisory" id="advisory" aria-labelledby="advisory-title">
     <div class="wrap advisory-content">
@@ -75,7 +67,7 @@ export const home = {
         <section>
           <h3>For boards</h3>
           <p>What would justify another year of funding? I’d help directors question the assumptions behind a technology budget and agree on the risks and results management should report each quarter.</p>
-          ${bioLink}
+          <div class="resources">${bioLink}<a class="text-link" href="/tools/ai-pilot/">AI pilot calculator ${icon('right')}</a></div>
         </section>
         <section>
           <h3>For CEOs</h3>
@@ -90,7 +82,7 @@ export const home = {
       <h2 id="selected-title">Writing &amp; media</h2>
       <a class="text-link" href="/writing/">View all ${icon('right')}</a>
     </div>
-    <ul class="entries">${[writing[2], media[0], writing[4], media[2]].map(item).join('')}</ul>
+    <ul class="entries">${[writing[2], media[0], writing[3], media[1]].map(item).join('')}</ul>
   </section>`
 };
 
@@ -109,7 +101,8 @@ export const about = {
         <p>My mom once took me to Barnes &amp; Noble and told me I could pick out any book I wanted. I went home with a giant one about HTML.</p>
         <p>I could type something, hit refresh, and see a thing I’d just made. <a href="${writing[0].url}">That’s how I got started</a>. I still like being close enough to the work to try an idea myself.</p>
         <h2>Leading through growth</h2>
-        <p>I was CTO of <a href="https://www.jahnelgroup.com/">Jahnel Group</a> in 2018, when we were <a href="${media[3].url}">about 50 people</a>. Today our team spans <a href="https://www.jahnelgroup.com/team">five countries</a>, and the firm has delivered more than 500 projects across 35+ industries.</p>
+        <p>I’m CTO at <a href="https://www.jahnelgroup.com/">Jahnel Group</a>, a software company based in Schenectady, New York. Our team spans <a href="https://www.jahnelgroup.com/team">five countries</a>. We’ve delivered 525+ projects across 35+ industries.</p>
+        <p>We made the <a href="${recognition[0].url}">Inc. 5000 seven years in a row</a>. The Albany Business Review has named us one of its <a href="${recognition[1].url}">Best Places to Work</a>. In 2026, the Times Union recognized us as a Top Workplace for the tenth time and gave us its <a href="${recognition[2].url}">New Ideas award</a>.</p>
         <p>One of the things I think about as a CTO is how to make the knowledge of a handful of people useful to everyone else. When engineers started experimenting with AI, it was easy to find someone who could give a great demo. The harder question was how to give everyone a chance to practice.</p>
         <p>I launched <strong>Learn AI</strong> at Jahnel Group so people across the company could build and demonstrate practical skills through a series of certifications. I’m particularly interested in <a href="${writing[3].url}">the skeptics on a team</a>. They’re often the ones who can tell you exactly where an idea might break.</p>
         <h2>What I bring to a decision</h2>
@@ -122,36 +115,45 @@ export const about = {
 
 export const archive = {
   path:'/writing/', title:'Writing & media | Steven Zgaljic',
-  description:'Board memos, published essays, podcasts and video conversations about AI, leadership, technology costs and strategy.',
+  description:'Published essays by Steven Zgaljic and AWS Partner Network videos on AI, engineering leadership and the cost of maintaining software.',
   html: `<section class="wrap archive">
     <p class="eyebrow">Steven Zgaljic</p><h1>Writing &amp; media<span>.</span></h1>
     <div class="filters" role="group" aria-label="Filter by type" data-filters hidden>
-      <button value="all">All</button><button value="memos">Board memos</button>
-      <button value="essays">Essays</button><button value="media">Media</button>
+      <button value="all">All</button>
+      <button value="essays">Essays</button><button value="media">Videos</button>
     </div>
-    <ul class="entries">${[...memos, ...writing, ...media].sort((a,b) => b.date.localeCompare(a.date)).map(item).join('')}</ul>
+    <ul class="entries">${[...writing, ...media].sort((a,b) => b.date.localeCompare(a.date)).map(item).join('')}</ul>
   </section>`
 };
 
-export function memoPage(memo) {
-  return {
-    path:memoPath(memo), title:memo.title + ' | Steven Zgaljic', description:memo.summary, memo,
-    html: `<article class="memo">
-      <header class="wrap memo-cover">
-        <div>
-          <p class="eyebrow">Board memo</p>
-          <h1>${escape(memo.title)}</h1>
-          <div class="meta">Steven Zgaljic <span>·</span> <time datetime="${memo.date}">${dateLabel(memo.date)}</time> <span>·</span> ${memo.minutes} min read</div>
+export const calculator = {
+  path: '/tools/ai-pilot/', title: 'AI pilot calculator | Steven Zgaljic',
+  description: 'Compare the monthly cost of an AI pilot with the value of the time your team can put to use.',
+  html: `<section class="wrap basic">
+    <p class="eyebrow">Board &amp; advisory work</p>
+    <h1>AI pilot calculator<span>.</span></h1>
+    <div class="prose">
+      <p>How much does each hour saved need to be worth for an AI pilot to pay for itself? Enter your monthly estimates, including time spent checking and correcting the output.</p>
+      <figure class="calculator" data-calculator>
+        <figcaption class="eyebrow">Monthly estimates</figcaption>
+        <label>Cost of the pilot ($)<input type="number" min="0" step="any" inputmode="decimal" id="cost" required></label>
+        <label>Hours saved after review<input type="number" min="0" step="any" inputmode="decimal" id="saved" required></label>
+        <div class="control">
+          <label for="share">Share of hours put to use</label>
+          <output id="percent" for="share">50%</output>
         </div>
-        <img class="art" src="/assets/images/${memo.artwork}" alt="" width="1536" height="1024">
-      </header>
-      <div class="prose wrap">
-        ${readFileSync('content/' + memo.slug + '.html','utf8')}
-        <div class="after"><a class="text-link" href="/writing/">${icon('back')} All writing &amp; media</a></div>
-      </div>
-    </article>`
-  };
-}
+        <input id="share" type="range" min="0" max="100" step="5" value="50" aria-describedby="cost-note">
+        <div class="results" aria-live="polite" aria-atomic="true">
+          <div><span id="hours">—</span>Hours used per month</div>
+          <div><span id="rate">—</span>Break-even value per hour</div>
+        </div>
+        <small id="cost-note">Monthly cost divided by hours put to use. Include a share of setup costs if you need to recover them. Your entries stay in this browser.</small>
+        <noscript>Enable JavaScript to calculate the results automatically.</noscript>
+      </figure>
+      <a class="text-link" href="/#advisory">${icon('back')} Board &amp; advisory work</a>
+    </div>
+  </section>`
+};
 
 function basic(path, title, description, body) {
   return { path, title: title + ' | Steven Zgaljic', description, noindex:true,

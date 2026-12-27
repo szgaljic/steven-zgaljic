@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, existsSync} from 'node:fs';
-import {memos, writing, media} from '../content/publications.mjs';
+import {feature, writing, media, recognition} from '../content/publications.mjs';
 import {origin, pdf} from './layout.mjs';
 
 const read = path => readFileSync('dist/' + path, 'utf8');
@@ -11,18 +11,32 @@ const ids = html => [...html.matchAll(/ id="([^"]+)"/g)].map(match=>match[1]);
 test('domain, PDF, social preview, sitemap and RSS', () => {
   assert.equal('https://' + read('CNAME').trim(), origin);
   assert.equal(read(pdf.slice(1)).slice(0,5), '%PDF-');
-  for (const memo of memos) {
-    const url = origin + '/writing/' + memo.slug + '/';
-    assert.ok(read('sitemap.xml').includes('<loc>' + url + '</loc>'));
-    assert.ok(read('index.xml').includes('<link>' + url + '</link>'));
+  assert.ok(read('sitemap.xml').includes('<loc>' + origin + '/writing/</loc>'));
+  assert.ok(read('sitemap.xml').includes('<loc>' + origin + '/tools/ai-pilot/</loc>'));
+  const feed = read('index.xml');
+  assert.equal(feed.match(/<item>/g).length, writing.length);
+  for (const article of writing) {
+    assert.ok(feed.includes('<link>' + article.url + '</link>'));
   }
-  assert.equal(new Set(memos.map(m => m.slug)).size, memos.length);
-  const count = read('writing/index.html').match(/<li data-type=/g).length;
-  assert.equal(count, memos.length + writing.length + media.length);
   for (const [,file] of read('assets/site.css').matchAll(/url\(([^)]+)\)/g)) {
     assert.ok(existsSync('dist/assets/' + file), file);
   }
 });
+test('the feature and archive link to original publications', () => {
+  const archive = read('writing/index.html');
+  const entries = [...writing, ...media];
+  assert.equal(new Set(entries.map(e=>e.url)).size, entries.length);
+  assert.equal(archive.match(/<li data-type=/g).length, entries.length);
+  assert.ok(writing.includes(feature));
+  assert.ok(read('index.html').includes('href="' + feature.url + '"'));
+  for (const entry of entries) {
+    assert.ok(archive.includes('href="' + entry.url + '"'));
+  }
+  for (const award of recognition) {
+    assert.ok(read('index.html').includes('href="' + award.url + '"'));
+  }
+});
+
 for (const page of pages) {
   test(page + ' has valid internal destinations, metadata and accessible landmarks', () => {
     const html = read(page);

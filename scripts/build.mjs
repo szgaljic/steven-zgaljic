@@ -1,9 +1,9 @@
 import {cpSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {layout, origin, escape} from './layout.mjs';
-import {home, about, archive, privacy, terms, missing, memoPage, memoPath} from './pages.mjs';
-import {memos} from '../content/publications.mjs';
+import {home, about, archive, privacy, terms, missing, calculator} from './pages.mjs';
+import {writing} from '../content/publications.mjs';
 
-const pages = [home, about, archive, privacy, terms, missing, ...memos.map(memoPage)];
+const pages = [home, about, archive, privacy, terms, missing, calculator];
 rmSync('dist', {recursive: true, force: true});
 mkdirSync('dist');
 cpSync('assets', 'dist/assets', {recursive:true});
@@ -25,16 +25,15 @@ ${pages.filter(page=>!page.noindex).map(page=>`  <url><loc>${origin}${page.path}
 writeFileSync('dist/index.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Steven Zgaljic · Board memos</title>
+    <title>Steven Zgaljic · Writing</title>
     <link>${origin}/writing/</link>
     <atom:link href="${origin}/index.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on software, AI investment and technology leadership.</description>
-    ${memos.map(memo => `<item>
-      <title>${escape(memo.title)}</title>
-      <link>${origin}${memoPath(memo)}</link>
-      <guid>${origin}${memoPath(memo)}</guid>
-      <description>${escape(memo.summary)}</description>
-      <pubDate>${new Date(memo.date).toUTCString()}</pubDate>
+    ${writing.map(article => `<item>
+      <title>${escape(article.title)}</title>
+      <link>${escape(article.url)}</link>
+      <guid>${escape(article.url)}</guid>
+      <pubDate>${new Date(article.date).toUTCString()}</pubDate>
     </item>`).join('\n')}
   </channel>
 </rss>`);

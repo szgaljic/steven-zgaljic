@@ -13,7 +13,7 @@ document.addEventListener('keydown', event => {
 const filters = document.querySelector('[data-filters]');
 if (filters) {
   const buttons = [...filters.querySelectorAll('button')];
-  const articles = document.querySelectorAll('[data-type]');
+  const articles = filters.parentElement.querySelectorAll('[data-type]');
   function select() {
     const active = buttons.find(b => '#' + b.value === location.hash) || buttons[0];
     for (const button of buttons) {
@@ -36,15 +36,24 @@ if (filters) {
 
 const calculator = document.querySelector('[data-calculator]');
 if (calculator) {
-  const slider = calculator.querySelector('input');
+  const slider = calculator.querySelector('#share');
+  const cost = calculator.querySelector('#cost');
+  const saved = calculator.querySelector('#saved');
+  const money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
   function update() {
-    const hours = 350 * slider.valueAsNumber / 100;
+    const hours = saved.valueAsNumber * slider.valueAsNumber / 100;
     const percentage = slider.value + '%';
     slider.setAttribute('aria-valuetext', percentage);
     calculator.querySelector('#percent').textContent = percentage;
-    calculator.querySelector('#hours').textContent = hours;
-    calculator.querySelector('#rate').textContent = hours ? '$' + (9000 / hours).toFixed(2) : 'No return';
+    calculator.querySelector('#hours').textContent = saved.validity.valid
+      ? hours.toLocaleString('en-US', {maximumFractionDigits: 2}) : '—';
+    let rate = '—';
+    if (saved.validity.valid && cost.validity.valid) {
+      if (hours > 0) rate = money.format(cost.valueAsNumber / hours);
+      else if (cost.valueAsNumber > 0) rate = 'No return';
+    }
+    calculator.querySelector('#rate').textContent = rate;
   }
-  slider.addEventListener('input', update);
+  calculator.addEventListener('input', update);
   update();
 }

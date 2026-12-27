@@ -13,9 +13,7 @@ const paths = {
   back: 'M21 12H3m7-7-7 7 7 7',
   menu: 'M3 8h18M3 16h18',
   close: 'M5 5l14 14M5 19 19 5',
-  up: 'M12 21V3m-7 7 7-7 7 7',
-  play: 'M8 4 21 12 8 20z',
-  mic: 'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6'
+  up: 'M12 21V3m-7 7 7-7 7 7'
 };
 export function icon(name) {
   return `<svg class="i i-${name}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
@@ -69,14 +67,10 @@ function footer() {
 </footer>`;
 }
 
-export function layout({path, title, description, html, memo, noindex}) {
+export function layout({path, title, description, html, noindex}) {
   const url = origin + path;
-  const image = origin + (memo?.artwork ? '/assets/images/' + memo.artwork : portrait);
+  const image = origin + portrait;
   const graph = [profile];
-  if (memo) graph.push({
-    '@type': 'Article', mainEntityOfPage: url, headline: memo.title, image, description,
-    author: {'@id': profile['@id']}, datePublished: memo.date
-  });
   if (path === '/about/') graph.push({'@type':'ProfilePage', url, mainEntity:{'@id':profile['@id']}});
   return `<!doctype html>
 <html lang="en" id="top">
@@ -90,11 +84,11 @@ export function layout({path, title, description, html, memo, noindex}) {
   <meta property="og:site_name" content="Steven Zgaljic">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
-  <meta property="og:type" content="${memo ? 'article' : 'website'}">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" type="application/rss+xml" title="Steven Zgaljic · Board memos" href="/index.xml">
+  <link rel="alternate" type="application/rss+xml" title="Steven Zgaljic · Writing" href="/index.xml">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">

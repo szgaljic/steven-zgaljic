@@ -1,19 +1,21 @@
-import {writing, feature, media, recognition} from '../content/publications.mjs';
-import {icon, escape, bioLink, linkedIn, portrait} from './layout.mjs';
+import {writing, feature, postBySlug} from './posts.mjs';
+import {media, recognition} from '../content/publications.mjs';
+import {icon, escape, bioLink, linkedIn, portrait, origin} from './layout.mjs';
 
 const dateLabel = date => date.length === 4 ? date : new Date(date).toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
 });
 function item(entry) {
   const category = entry.type === 'Essay' ? 'essays' : 'media';
+  const local = category === 'essays';
   return `<li data-type="${category}">
-  <a href="${escape(entry.url)}" target="_blank" rel="noopener">
+  <a href="${escape(entry.url)}"${local ? '' : ' target="_blank" rel="noopener"'}>
     <span class="kind">${entry.type}</span>
     <span class="item-text">
       <span class="item-title">${escape(entry.title)}</span>
-      <span class="meta">${escape(entry.source)} <span>·</span> <time datetime="${entry.date}">${dateLabel(entry.date)}</time></span>
+      <span class="meta">${escape(local ? entry.topic : entry.source)} <span>·</span> <time datetime="${entry.date}">${dateLabel(entry.date)}</time>${local ? ` <span>·</span> ${entry.minutes} min read` : ''}</span>
     </span>
-    ${icon('ne')}
+    ${icon(local ? 'right' : 'ne')}
   </a></li>`;
 }
 
@@ -45,14 +47,14 @@ export const home = {
   <section class="feature wrap" aria-labelledby="featured">
     <div class="feature-copy">
       <p class="eyebrow">Featured essay</p>
-      <h2 id="featured"><a href="${feature.url}" target="_blank" rel="noopener">${feature.headline}</a></h2>
-      <p>Your software can run perfectly today and still be losing value. How much should you budget to keep it useful, secure and easy to change?</p>
+      <h2 id="featured"><a href="${feature.url}">${escape(feature.headline)}</a></h2>
+      <p>${escape(feature.description)}</p>
       <div class="actions">
-        <a class="text-link" href="${feature.url}" target="_blank" rel="noopener">Read at Jahnel Group ${icon('ne')}</a>
+        <a class="text-link" href="${feature.url}">Read the essay ${icon('right')}</a>
         <time class="read-time" datetime="${feature.date}">${dateLabel(feature.date)}</time>
       </div>
     </div>
-    <img class="art" src="/assets/images/hourglass.webp" width="1536" height="1024" alt="" loading="lazy">
+    <img class="art" src="${feature.artwork}" width="1536" height="1024" alt="" loading="lazy">
   </section>
 
   <section class="advisory" id="advisory" aria-labelledby="advisory-title">
@@ -82,7 +84,7 @@ export const home = {
       <h2 id="selected-title">Writing &amp; media</h2>
       <a class="text-link" href="/writing/">View all ${icon('right')}</a>
     </div>
-    <ul class="entries">${[writing[2], media[0], writing[3], media[1]].map(item).join('')}</ul>
+    <ul class="entries">${[...writing.filter(a=>a!==feature).slice(0,2), ...media.slice(0,2)].map(item).join('')}</ul>
   </section>`
 };
 
@@ -99,12 +101,12 @@ export const about = {
       <h1>I still build software<span>.</span></h1>
       <div class="prose">
         <p>My mom once took me to Barnes &amp; Noble and told me I could pick out any book I wanted. I went home with a giant one about HTML.</p>
-        <p>I could type something, hit refresh, and see a thing I’d just made. <a href="${writing[0].url}">That’s how I got started</a>. I still like being close enough to the work to try an idea myself.</p>
+        <p>I could type something, hit refresh, and see a thing I’d just made. <a href="${postBySlug('whats-your-origin-story').url}">That’s how I got started</a>. I still like being close enough to the work to try an idea myself.</p>
         <h2>Leading through growth</h2>
         <p>I’m CTO at <a href="https://www.jahnelgroup.com/">Jahnel Group</a>, a software company based in Schenectady, New York. Our team spans <a href="https://www.jahnelgroup.com/team">five countries</a>. We’ve delivered 525+ projects across 35+ industries.</p>
         <p>We made the <a href="${recognition[0].url}">Inc. 5000 seven years in a row</a>. The Albany Business Review has named us one of its <a href="${recognition[1].url}">Best Places to Work</a>. In 2026, the Times Union recognized us as a Top Workplace for the tenth time and gave us its <a href="${recognition[2].url}">New Ideas award</a>.</p>
         <p>One of the things I think about as a CTO is how to make the knowledge of a handful of people useful to everyone else. When engineers started experimenting with AI, it was easy to find someone who could give a great demo. The harder question was how to give everyone a chance to practice.</p>
-        <p>I launched <strong>Learn AI</strong> at Jahnel Group so people across the company could build and demonstrate practical skills through a series of certifications. I’m particularly interested in <a href="${writing[3].url}">the skeptics on a team</a>. They’re often the ones who can tell you exactly where an idea might break.</p>
+        <p>I launched <strong>Learn AI</strong> at Jahnel Group so people across the company could build and demonstrate practical skills through a series of certifications. I’m particularly interested in <a href="${postBySlug('from-skeptic-to-advocate').url}">the skeptics on a team</a>. They’re often the ones who can tell you exactly where an idea might break.</p>
         <h2>What I bring to a decision</h2>
         <p>When a team asks for a rewrite, I want to understand what the current system is costing the business. Is a customer waiting? Is there a market we can’t enter? Could one small change buy us another year? The answers can change what I’d recommend spending.</p>
       </div>
@@ -125,6 +127,55 @@ export const archive = {
     <ul class="entries">${[...writing, ...media].sort((a,b) => b.date.localeCompare(a.date)).map(item).join('')}</ul>
   </section>`
 };
+
+export function articlePage(post) {
+  const permalink = origin + post.url;
+  const encoded = encodeURIComponent(permalink);
+  const more = writing.filter(a=>a!==post).sort((a,b)=>
+    Number(b.topic===post.topic) - Number(a.topic===post.topic)).slice(0,2);
+  const contents = post.headings.length > 1 ? `<nav aria-label="In this essay" class="toc">
+    <p class="caption">In this essay</p>
+    ${post.headings.map(h=>`<a href="#${h.id}">${escape(h.title)}</a>`).join('')}
+  </nav>` : '';
+  return {
+    path: post.url, post, title: post.title + ' | Steven Zgaljic', description:post.description,
+    html: `<article class="wrap essay">
+      <header class="essay-header">
+        <div>
+          <a class="text-link to-archive" href="/writing/">${icon('back')} Writing &amp; media</a>
+          <p class="eyebrow">${escape(post.topic)}</p>
+          <h1>${escape(post.title)}</h1>
+          <div class="byline">
+            <a href="/about/" rel="author">Steven Zgaljic</a>
+            <time datetime="${post.date}">${dateLabel(post.date)}</time>
+            <span>${post.minutes} min read</span>
+          </div>
+        </div>
+        <img class="art" src="${post.artwork}" width="627" height="418" alt="" fetchpriority="high">
+      </header>
+      <div class="reading">
+        <aside class="essay-side" aria-label="Article tools">
+          ${contents}
+          <div class="sharing">
+            <p class="caption">Share</p>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encoded}" aria-label="Share on LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn ${icon('ne')}</a>
+            <a href="https://twitter.com/intent/tweet?text=${escape(encodeURIComponent(post.title))}&amp;url=${encoded}" aria-label="Share on X" target="_blank" rel="noopener noreferrer">X ${icon('ne')}</a>
+            <button type="button" data-copy-url="${permalink}" hidden>Copy link</button>
+            <span role="status" aria-live="polite"></span>
+          </div>
+        </aside>
+        <div class="prose essay-body">
+          ${post.body}
+          ${post.originalPublisher ? `<p class="original-note">First published by ${escape(post.originalPublisher)} on ${dateLabel(post.date)}.${post.updated && post.updated!==post.date ? ' Updated ' + dateLabel(post.updated) + '.' : ''}</p>` : ''}
+        </div>
+      </div>
+    </article>
+    ${more.length ? `<section class="wrap further" aria-label="More essays">
+      <div class="section-head"><h2>More essays</h2><a class="text-link" href="/writing/">View all ${icon('right')}</a></div>
+      <ul class="entries">${more.map(item).join('')}</ul>
+    </section>` : ''}`
+  };
+}
 
 export const calculator = {
   path: '/tools/ai-pilot/', title: 'AI pilot calculator | Steven Zgaljic',

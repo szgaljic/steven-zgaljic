@@ -57,3 +57,23 @@ if (calculator) {
   calculator.addEventListener('input', update);
   update();
 }
+
+for (const button of document.querySelectorAll('[data-copy-url]')) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const url = button.dataset.copyUrl;
+    const status = button.nextElementSibling;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Copied';
+      setTimeout(() => { status.textContent = ''; }, 2500);
+    } catch {
+      const field = document.createElement('input');
+      field.readOnly = true;
+      field.value = url;
+      field.setAttribute('aria-label', 'Copy this article link');
+      status.replaceChildren(field);
+      field.select();
+    }
+  });
+}

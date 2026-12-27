@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, existsSync} from 'node:fs';
-import {feature, writing, media, recognition} from '../content/publications.mjs';
+import {writing, feature, readPost} from './posts.mjs';
+import {media, recognition} from '../content/publications.mjs';
 import {origin, pdf} from './layout.mjs';
 
 const read = path => readFileSync('dist/' + path, 'utf8');
@@ -16,13 +17,13 @@ test('domain, PDF, social preview, sitemap and RSS', () => {
   const feed = read('index.xml');
   assert.equal(feed.match(/<item>/g).length, writing.length);
   for (const article of writing) {
-    assert.ok(feed.includes('<link>' + article.url + '</link>'));
+    assert.ok(feed.includes('<link>' + origin + article.url + '</link>'));
   }
   for (const [,file] of read('assets/site.css').matchAll(/url\(([^)]+)\)/g)) {
     assert.ok(existsSync('dist/assets/' + file), file);
   }
 });
-test('the feature and archive link to original publications', () => {
+test('the feature and archive link to local essays and external videos', () => {
   const archive = read('writing/index.html');
   const entries = [...writing, ...media];
   assert.equal(new Set(entries.map(e=>e.url)).size, entries.length);
@@ -61,3 +62,46 @@ for (const page of pages) {
     }
   });
 }
+test('drafts cannot enter the site and invalid posts fail the build', () => {
+  assert.equal(readPost('pending.md', '---\ndraft: true\n---\nNotes'), null);
+  assert.throws(()=>readPost('missing.md','no metadata'));
+  const fields = '---\ntitle: Test\ntopic: Sample\ndescription: Test\ndate: 2025-01-01\n---\n';
+  assert.throws(()=>readPost('bad.md',fields+'# Heading'));
+  assert.throws(()=>readPost('bad.md',fields.replace('01-01','02-31')+'Body'));
+  assert.equal(readPost('test.md',fields+'Body').artwork, '/assets/images/pen.webp');
+});
+test('each published post is crawlable and shares its own local permalink and image', () => {
+  const sitemap = read('sitemap.xml');
+  const descriptions = new Set();
+  for (const post of writing) {
+    const html = read(post.url.slice(1)+'index.html');
+    const url = origin + post.url;
+    assert.ok(html.includes('<link rel="canonical" href="'+url+'">'));
+    assert.ok(html.includes('property="og:url" content="'+url+'"'));
+    assert.ok(html.includes('property="og:type" content="article"'));
+    assert.ok(html.includes('property="og:image" content="'+origin+post.card+'"'));
+    assert.ok(html.includes('name="twitter:image" content="'+origin+post.card+'"'));
+    assert.ok(html.includes('data-copy-url="'+url+'"'));
+    assert.equal(html.split(encodeURIComponent(url)).length - 1, 2);
+    assert.ok(!html.includes('content="noindex"') && html.includes(post.body));
+    assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+    const data = graph.find(o=>o['@type']==='BlogPosting');
+    assert.equal(data.headline, post.title);
+    assert.equal(data.mainEntityOfPage, url);
+    assert.equal(data.author['@id'], graph[0]['@id']);
+    assert.equal(data.datePublished, post.date);
+    assert.ok(graph.some(o=>o['@type']==='BreadcrumbList'));
+    const card = readFileSync('dist'+post.card);
+    assert.equal(card.readUInt32BE(16),1200);
+    assert.equal(card.readUInt32BE(20),630);
+    assert.ok(card.length < 5_000_000);
+    descriptions.add(post.description);
+  }
+  assert.equal(descriptions.size, writing.length);
+});
+test('no old article destinations in pages, feeds, or the downloadable bio', () => {
+  for (const path of [...pages, 'index.xml', 'sitemap.xml', pdf.slice(1)]) {
+    assert.doesNotMatch(read(path), /insights\.jahnelgroup\.com/i);
+  }
+});

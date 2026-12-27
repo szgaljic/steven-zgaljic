@@ -31,7 +31,7 @@ const profile = {
 function header(path) {
   const links = [['About','/about/'], ['Advisory','/#advisory'], ['Writing & media','/writing/']];
   const menu = links.map(([label, href]) =>
-    `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${escape(label)}</a>`).join('\n');
+    `<a href="${href}"${path === href || (href === '/writing/' && path.startsWith(href)) ? ' aria-current="page"' : ''}>${escape(label)}</a>`).join('\n');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="mast wrap">
   ${monogram}
@@ -67,10 +67,25 @@ function footer() {
 </footer>`;
 }
 
-export function layout({path, title, description, html, noindex}) {
+export function layout({path, title, description, html, noindex, post}) {
   const url = origin + path;
-  const image = origin + portrait;
+  const image = origin + (post?.card || portrait);
+  const imageAlt = post ? post.title + ' by Steven Zgaljic' : 'Steven Zgaljic and the New York skyline';
+  const socialTitle = post?.title || title;
   const graph = [profile];
+  if (post) {
+    const author = {'@id':profile['@id']};
+    graph.push({
+      '@type':'BlogPosting', '@id':url+'#article', mainEntityOfPage:url, url, headline:post.title,
+      description, articleSection:post.topic, wordCount:post.words, inLanguage:'en-US',
+      datePublished:post.date, dateModified:post.updated || post.date, author, publisher:author,
+      image:[image, origin+post.artwork], isAccessibleForFree:true
+    }, {
+      '@type':'BreadcrumbList',
+      itemListElement:[['Home','/'],['Writing & media','/writing/'],[post.title,path]]
+        .map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:origin+link}))
+    });
+  }
   if (path === '/about/') graph.push({'@type':'ProfilePage', url, mainEntity:{'@id':profile['@id']}});
   return `<!doctype html>
 <html lang="en" id="top">
@@ -82,12 +97,26 @@ export function layout({path, title, description, html, noindex}) {
   <meta name="theme-color" content="#ffffff">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
   <meta property="og:site_name" content="Steven Zgaljic">
-  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:title" content="${escape(socialTitle)}">
   <meta property="og:description" content="${escape(description)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${post ? 'article' : 'website'}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image}">
+  <meta property="og:image:alt" content="${escape(imageAlt)}">
+  ${post ? `<meta name="author" content="Steven Zgaljic">
+  <link rel="author" href="${origin}/about/">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="${post.date}">
+  <meta property="article:modified_time" content="${post.updated || post.date}">
+  <meta property="article:section" content="${escape(post.topic)}">
+  <meta property="article:author" content="${origin}/about/">` : ''}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escape(socialTitle)}">
+  <meta name="twitter:description" content="${escape(description)}">
+  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${escape(imageAlt)}">
   <link rel="alternate" type="application/rss+xml" title="Steven Zgaljic · Writing" href="/index.xml">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>

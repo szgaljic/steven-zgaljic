@@ -4,7 +4,7 @@ import {extname} from 'node:path';
 
 const types = {
   '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript',
-  '.webp':'image/webp', '.jpg':'image/jpeg', '.svg':'image/svg+xml',
+  '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.svg':'image/svg+xml',
   '.woff':'font/woff', '.pdf':'application/pdf', '.xml':'application/xml'
 };
 const files = new Map();

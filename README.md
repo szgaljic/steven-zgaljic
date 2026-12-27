@@ -1,19 +1,24 @@
-# [Steven Zgaljic](https://stevenzgaljic.com)
+# Steven Zgaljic
 
-Aligning technology strategy and execution in complex enterprise environments.
+Personal site for [stevenzgaljic.com](https://stevenzgaljic.com). The pages are static HTML, with shared templates, locally hosted fonts, and small enhancements for the menu, archive filters and calculator.
 
-## Hi, I’m Steven.
+## Local development
 
-I help large enterprises and mid-sized companies turn technology frustrations into clear, actionable strategies. With deep expertise in technology planning, system architecture, and leadership, I bring pragmatic solutions that align your technology with your business goals, so you can achieve what your organization was built to do.
+Use Node.js 22 or newer. No packages need installing.
 
-## Technology Planning & Strategic Alignment
+- `npm test` builds and checks internal links, IDs, assets, metadata, sitemap and RSS.
+- `npm start` builds and serves the result on [localhost](http://127.0.0.1:8080/). Rebuild after edits with `npm run build`.
+- `npm run build` creates `dist/`. Only that directory is deployed.
 
-Design detailed technology roadmaps that align with business goals, streamline complex architectures, and enhance system performance. Provides actionable, phased strategies that guide teams through scalable growth while ensuring alignment across technical and business priorities.
+## Updating the site
 
-## Team Resourcing and Operational Improvements
+- Edit the homepage, profile and advisory copy in `scripts/pages.mjs`. Navigation, contact and metadata are in `scripts/layout.mjs`.
+- Add an external article or interview to `content/publications.mjs`.
+- For a new board memo, add its HTML fragment at `content/<slug>.html`, put a 3:2 WebP illustration in `assets/images/` and prepend the details to `memos` in `content/publications.mjs`. The home feature, archive, RSS feed and sitemap update on build.
+- Replace `assets/steven-zgaljic-board-bio.pdf` to update all bio links.
 
-Optimize team structure, resource alignment, and cross-functional communication to drive business objectives. Facilitate technical discussions, bridge gaps between tech and business, and provide clear guidance on hiring, restructuring, and aligning teams for maximum impact.
+## Deployment
 
-## Architecture Design & Optimization
+The GitHub Pages workflow tests pull requests. A push to `main` builds and deploys the site. The custom domain is in `CNAME` and the canonical origin is in `scripts/layout.mjs`. The previous Hugo site remains in Git history.
 
-Create scalable, secure architectures tailored to organizational needs, including cloud and on-premise, monolith and microservice, and enterprise integration patterns.
+The portrait illustration is based on Steven’s headshot. The accompanying font licenses are in `assets/fonts/`.

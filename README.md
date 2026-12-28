@@ -1,19 +1,54 @@
-# [Steven Zgaljic](https://stevenzgaljic.com)
+# Steven Zgaljic
 
-Aligning technology strategy and execution in complex enterprise environments.
+Static personal site for [stevenzgaljic.com](https://stevenzgaljic.com) on GitHub Pages. Node.js 22 or newer runs only at build time. Install the pinned build tools with `npm ci --ignore-scripts`.
 
-## Hi, I’m Steven.
+- `npm test` builds and checks links, article metadata, feed, sitemap and share cards.
+- `npm start` rebuilds and serves the result at [localhost](http://127.0.0.1:8080/).
+- `npm run build` generates `dist/`. Only this directory is deployed. A pull request runs the checks. A push to `main` runs them again and publishes to Pages.
 
-I help large enterprises and mid-sized companies turn technology frustrations into clear, actionable strategies. With deep expertise in technology planning, system architecture, and leadership, I bring pragmatic solutions that align your technology with your business goals, so you can achieve what your organization was built to do.
+## Publishing with an AI assistant
 
-## Technology Planning & Strategic Alignment
+One Markdown file in `content/posts/` produces one complete article. Use a short descriptive filename. For example, `technology-budgets.md` lives at `/writing/technology-budgets/`. Keep the filename stable after publication.
 
-Design detailed technology roadmaps that align with business goals, streamline complex architectures, and enhance system performance. Provides actionable, phased strategies that guide teams through scalable growth while ensuring alignment across technical and business priorities.
+```markdown
+---
+title: "An approved headline"
+date: "2026-12-27"
+topic: "Software strategy"
+description: "A short, specific summary of this article for search results and social previews."
+draft: true
+---
 
-## Team Resourcing and Operational Improvements
+The opening paragraph goes here.
 
-Optimize team structure, resource alignment, and cross-functional communication to drive business objectives. Facilitate technical discussions, bridge gaps between tech and business, and provide clear guidance on hiring, restructuring, and aligning teams for maximum impact.
+## First section
 
-## Architecture Design & Optimization
+The article template already supplies the headline and byline.
+```
 
-Create scalable, secure architectures tailored to organizational needs, including cloud and on-premise, monolith and microservice, and enterprise integration patterns.
+- Use the author's actual text and approved publication date. Keep unapproved drafts private. The repository is public. A `draft: true` flag excludes a file from the deployed site but does not hide its source on GitHub.
+- Set `draft: false` or remove that field when the article is ready for publication. The date is metadata, not a schedule. Use `updated` only for a substantive revision.
+- The optional `art` key selects an illustration by filename without the extension in `assets/images/`. Use a 3:2 WebP. The default is `pen`. The generated 1200 × 630 PNG in `dist/assets/cards/` uses the article title and illustration.
+- `featured: true` pins one essay to the homepage. Clear the previous flag when changing the feature. `shortTitle` supplies a shorter homepage headline. Recent essays, related reading, archive, metadata, reading time, RSS and sitemap update automatically.
+- The six migrated articles retain their original publication dates and a plain-text credit to Jahnel Group. Omit `originalPublisher` for new original writing.
+- Run `npm test`, inspect the article on desktop and mobile, then open or update a pull request. After publication, share the canonical URL on LinkedIn or X. Neither the build nor the share links post automatically.
+
+## Migration
+
+After the new pages are live, the old publisher can redirect the corresponding source paths to the personal site. These paths are for reference only. No redirect is performed on the old host by this project.
+
+| Former Insights path | Destination on stevenzgaljic.com |
+| --- | --- |
+| `/whats-your-origin-story` | `/writing/whats-your-origin-story/` |
+| `/proactive-communication-a-sign-of-professional-growth` | `/writing/proactive-communication/` |
+| `/hiring-in-the-age-of-ai-what-really-matters` | `/writing/hiring-in-the-age-of-ai/` |
+| `/from-skeptic-to-advocate-navigating-the-ai-landscape-in-engineering` | `/writing/from-skeptic-to-advocate/` |
+| `/software-is-a-depreciating-asset-why-your-software-is-never-done` | `/writing/software-is-a-depreciating-asset/` |
+| `/adapting-to-change-a-c-suite-guide-to-building-resilient-teams` | `/writing/adapting-to-change/` |
+
+## Other changes
+
+- Edit the homepage, profile and advisory copy in `scripts/pages.mjs`. Navigation, contact details and the canonical origin are in `scripts/layout.mjs`.
+- Video and company recognition links are in `content/publications.mjs`. The AI pilot calculator runs in the browser and sends no inputs to a server.
+- Replace `assets/steven-zgaljic-board-bio.pdf` to update the downloadable profile. Check its article links against the current permalinks.
+- The custom domain is in `CNAME`. The portrait illustration is based on Steven’s headshot. Font licenses are in `assets/fonts/`.

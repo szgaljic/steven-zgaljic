@@ -2,9 +2,6 @@ import {writing, feature, postBySlug} from './posts.mjs';
 import {media, recognition} from '../content/publications.mjs';
 import {icon, escape, bioLink, linkedIn, portrait, origin} from './layout.mjs';
 
-const dateLabel = date => date.length === 4 ? date : new Date(date).toLocaleDateString('en-US', {
-  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
-});
 function item(entry) {
   const category = entry.type === 'Essay' ? 'essays' : 'media';
   const local = category === 'essays';
@@ -13,7 +10,7 @@ function item(entry) {
     <span class="kind">${entry.type}</span>
     <span class="item-text">
       <span class="item-title">${escape(entry.title)}</span>
-      <span class="meta">${escape(local ? entry.topic : entry.source)} <span>·</span> <time datetime="${entry.date}">${dateLabel(entry.date)}</time>${local ? ` <span>·</span> ${entry.minutes} min read` : ''}</span>
+      <span class="meta">${escape(local ? entry.topic : entry.source)}${local ? ` <span>·</span> ${entry.minutes} min read` : ''}</span>
     </span>
     ${icon(local ? 'right' : 'ne')}
   </a></li>`;
@@ -51,7 +48,7 @@ export const home = {
       <p>${escape(feature.description)}</p>
       <div class="actions">
         <a class="text-link" href="${feature.url}">Read the essay ${icon('right')}</a>
-        <time class="read-time" datetime="${feature.date}">${dateLabel(feature.date)}</time>
+        <span class="read-time">${feature.minutes} min read</span>
       </div>
     </div>
     <img class="art" src="${feature.artwork}" width="1536" height="1024" alt="" loading="lazy">
@@ -147,7 +144,6 @@ export function articlePage(post) {
           <h1>${escape(post.title)}</h1>
           <div class="byline">
             <a href="/about/" rel="author">Steven Zgaljic</a>
-            <time datetime="${post.date}">${dateLabel(post.date)}</time>
             <span>${post.minutes} min read</span>
           </div>
         </div>
@@ -166,7 +162,7 @@ export function articlePage(post) {
         </aside>
         <div class="prose essay-body">
           ${post.body}
-          ${post.originalPublisher ? `<p class="original-note">First published by ${escape(post.originalPublisher)} on ${dateLabel(post.date)}.${post.updated && post.updated!==post.date ? ' Updated ' + dateLabel(post.updated) + '.' : ''}</p>` : ''}
+          ${post.originalPublisher ? `<p class="original-note">First published by ${escape(post.originalPublisher)}.</p>` : ''}
         </div>
       </div>
     </article>

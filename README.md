@@ -27,10 +27,10 @@ The article template already supplies the headline and byline.
 ```
 
 - Use the author's actual text and approved publication date. Keep unapproved drafts private. The repository is public. A `draft: true` flag excludes a file from the deployed site but does not hide its source on GitHub.
-- Set `draft: false` or remove that field when the article is ready for publication. The date is metadata, not a schedule. Use `updated` only for a substantive revision.
+- Set `draft: false` or remove that field when the article is ready for publication. The build uses `date` to order entries. Keep publication and revision dates in the source files only. Pages, share metadata, RSS and sitemap omit them.
 - The optional `art` key selects an illustration by filename without the extension in `assets/images/`. Use a 3:2 WebP. The default is `pen`. The generated 1200 × 630 PNG in `dist/assets/cards/` uses the article title and illustration.
 - `featured: true` pins one essay to the homepage. Clear the previous flag when changing the feature. `shortTitle` supplies a shorter homepage headline. Recent essays, related reading, archive, metadata, reading time, RSS and sitemap update automatically.
-- The six migrated articles retain their original publication dates and a plain-text credit to Jahnel Group. Omit `originalPublisher` for new original writing.
+- The six migrated articles display a plain-text credit to Jahnel Group. Omit `originalPublisher` for new original writing.
 - Run `npm test`, inspect the article on desktop and mobile, then open or update a pull request. After publication, share the canonical URL on LinkedIn or X. Neither the build nor the share links post automatically.
 
 ## Migration

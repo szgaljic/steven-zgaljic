@@ -78,7 +78,7 @@ export function layout({path, title, description, html, noindex, post}) {
     graph.push({
       '@type':'BlogPosting', '@id':url+'#article', mainEntityOfPage:url, url, headline:post.title,
       description, articleSection:post.topic, wordCount:post.words, inLanguage:'en-US',
-      datePublished:post.date, dateModified:post.updated || post.date, author, publisher:author,
+      author, publisher:author,
       image:[image, origin+post.artwork], isAccessibleForFree:true
     }, {
       '@type':'BreadcrumbList',
@@ -108,8 +108,6 @@ export function layout({path, title, description, html, noindex, post}) {
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="article:published_time" content="${post.date}">
-  <meta property="article:modified_time" content="${post.updated || post.date}">
   <meta property="article:section" content="${escape(post.topic)}">
   <meta property="article:author" content="${origin}/about/">` : ''}
   <meta name="twitter:card" content="summary_large_image">

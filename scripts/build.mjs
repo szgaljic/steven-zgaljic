@@ -22,7 +22,7 @@ Sitemap: ${origin}/sitemap.xml
 `);
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter(page=>!page.noindex).map(page=>`  <url><loc>${origin}${page.path}</loc>${page.post ? `<lastmod>${page.post.updated || page.post.date}</lastmod>` : ''}</url>`).join('\n')}
+${pages.filter(page=>!page.noindex).map(page=>`  <url><loc>${origin}${page.path}</loc></url>`).join('\n')}
 </urlset>`);
 writeFileSync('dist/index.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -37,7 +37,6 @@ writeFileSync('dist/index.xml', `<?xml version="1.0" encoding="UTF-8"?>
       <guid>${origin}${article.url}</guid>
       <description>${escape(article.description)}</description>
       <category>${escape(article.topic)}</category>
-      <pubDate>${new Date(article.date).toUTCString()}</pubDate>
     </item>`).join('\n')}
   </channel>
 </rss>`);

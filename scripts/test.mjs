@@ -90,7 +90,8 @@ test('each published post is crawlable and shares its own local permalink and im
     assert.equal(data.headline, post.title);
     assert.equal(data.mainEntityOfPage, url);
     assert.equal(data.author['@id'], graph[0]['@id']);
-    assert.equal(data.datePublished, post.date);
+    assert.equal(data.datePublished, undefined);
+    assert.equal(data.dateModified, undefined);
     assert.ok(graph.some(o=>o['@type']==='BreadcrumbList'));
     const card = readFileSync('dist'+post.card);
     assert.equal(card.readUInt32BE(16),1200);
@@ -104,4 +105,26 @@ test('no old article destinations in pages, feeds, or the downloadable bio', () 
   for (const path of [...pages, 'index.xml', 'sitemap.xml', pdf.slice(1)]) {
     assert.doesNotMatch(read(path), /insights\.jahnelgroup\.com/i);
   }
+});
+
+test('article dates stay in source while reading times remain visible', () => {
+  const home = read('index.html');
+  const archive = read('writing/index.html');
+  assert.ok(home.includes('>' + feature.minutes + ' min read</span>'));
+  for (const post of writing) {
+    const article = read(post.url.slice(1) + 'index.html');
+    assert.ok(article.includes('>' + post.minutes + ' min read</span>'));
+    if (post.originalPublisher) {
+      assert.ok(article.includes('First published by ' + post.originalPublisher + '.</p>'));
+    }
+    const published = new Date(post.date).toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+    });
+    for (const html of [home,archive,article]) {
+      assert.doesNotMatch(html, /<time\b|article:(published|modified)_time/);
+      assert.ok(!html.includes(published));
+    }
+  }
+  assert.doesNotMatch(read('index.xml'), /<pubDate>/);
+  assert.doesNotMatch(read('sitemap.xml'), /<lastmod>/);
 });
